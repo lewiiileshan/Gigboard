@@ -16,8 +16,9 @@ $activeTab = $nav === 'post' ? 'mine' : $nav;      // the "post a gig" page belo
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#176b62">
+  <meta name="theme-color" content="#ffffff">
   <title><?= e($title ?? 'GigBoard KE') ?> · GigBoard KE</title>
+  <script src="<?= url('js/theme.js') ?>"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -27,6 +28,9 @@ $activeTab = $nav === 'post' ? 'mine' : $nav;      // the "post a gig" page belo
   <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="topbar">
     <a class="brand" href="<?= url('/dashboard') ?>"><?= logo_tile('sm') ?>GigBoard KE</a>
+    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+      <span class="theme-toggle-mark" aria-hidden="true"></span><span class="theme-toggle-label" data-theme-label>Dark mode</span>
+    </button>
     <?php if ($user): ?>
       <nav class="topnav" aria-label="Main navigation">
         <?php foreach ($tabs as [$key, $label, $href, $ico]): ?>

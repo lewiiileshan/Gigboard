@@ -22,6 +22,7 @@ The app also reads `GB_DB_DSN`, `GB_DB_USER` and `GB_DB_PASS` environment variab
 - Account and freelancer profile editing, plus signed-in freelancer profile pages with skills and portfolio links.
 - Payment tracking: the client records an external payment, then the freelancer confirms receipt or flags a dispute.
 - Responsive marketplace styling for desktop and mobile.
+- Bright light and dark-blue themes with a remembered user-selected mode.
 
 **Payment records are tracking only. GigBoard does not collect, hold, verify or transfer funds.** Arrange payment directly with the other party. A client can mark an external payment as paid and optionally enter a reference; the freelancer can confirm receipt or dispute it. Disputes must be resolved directly between the parties. Email and phone remain private to the account owner; freelancer profiles expose work details and portfolio links to signed-in users.
 

@@ -22,6 +22,7 @@ reg "name=Amina&email=amina@example.com&role=client&password=longpassword1&confi
 check "terms of service are required"                 "$(page /register | grep -c 'You must accept the terms')" "1"
 check "valid registration goes to dashboard"          "$(reg 'name=Amina&email=amina@example.com&role=client&password=longpassword1&confirm=longpassword1&terms=1')" "$B/dashboard"
 check "dashboard greets the new user"                 "$(page /dashboard | grep -c 'Welcome back')" "1"
+check "dashboard offers a theme toggle"               "$(page /dashboard | grep -c 'data-theme-toggle')" "1"
 check "password stored as bcrypt hash"               "$(php -r '$p=new PDO("sqlite:'$DB'");echo substr($p->query("select password_hash from users")->fetchColumn(),0,4);')" '$2y$'
 T=$(page /account | grep -o 'name="_csrf" value="[^"]*"' | head -1 | sed 's/.*value="//;s/"//')
 check "logout redirects to login"                     "$(loc -X POST $B/logout --data-urlencode "_csrf=$T")" "$B/login"
@@ -37,6 +38,7 @@ curl -s -o /dev/null -b $J2 -c $J2 -X POST $B/register --data-urlencode "_csrf=$
 XSS=$(curl -s -b $J2 -c $J2 $B/dashboard | grep -c -F '&lt;script&gt;alert(1)&lt;/script&gt;')
 check "HTML in a name is escaped (XSS)"               "$([ "$XSS" -ge 1 ] && echo yes || echo no)" "yes"
 check "stylesheet is served"                          "$(status $B/css/app.css)" "200"
+check "theme script is served"                        "$(status $B/js/theme.js)" "200"
 check "unknown page gives 404"                        "$(status $B/nope)" "404"
 kill $PID 2>/dev/null; rm -f "$DB" "$J" "$J2"
 echo; echo "$pass passed, $fail failed"; [ "$fail" -eq 0 ]

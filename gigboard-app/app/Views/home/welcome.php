@@ -5,6 +5,9 @@
       <a href="#how-it-works">How it works</a>
       <a href="<?= url('/login') ?>">Log in</a>
       <a class="btn sm" href="<?= url('/register') ?>">Get started</a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to dark mode" aria-pressed="false">
+        <span class="theme-toggle-mark" aria-hidden="true"></span><span class="theme-toggle-label" data-theme-label>Dark mode</span>
+      </button>
     </nav>
   </header>
 
