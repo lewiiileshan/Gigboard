@@ -1,6 +1,6 @@
 # GigBoard KE
 
-GigBoard KE is a plain-PHP freelance marketplace for local work in Kenya. **This `gigboard-app` directory is the real application**; legacy prototype files elsewhere in the repository are not part of the runnable app. It uses server-rendered MVC views, PDO and MySQL, with no framework or frontend build step.
+GigBoard KE is a plain-PHP freelance marketplace for local work in Kenya. **This `gigboard-app` directory contains the complete application and website.** It uses server-rendered MVC views, PDO and MySQL, with no framework or frontend build step.
 
 ## Run locally with XAMPP
 
