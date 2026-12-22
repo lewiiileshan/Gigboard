@@ -16,7 +16,7 @@ $activeTab = $nav === 'post' ? 'mine' : $nav;      // the "post a gig" page belo
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#1d5f9e">
+  <meta name="theme-color" content="#176b62">
   <title><?= e($title ?? 'GigBoard KE') ?> · GigBoard KE</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

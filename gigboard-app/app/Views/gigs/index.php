@@ -1,13 +1,17 @@
-<div class="page-head">
-  <h2 style="margin:0">Browse gigs</h2>
-  <p class="muted"><?= (int) $total ?> open <?= $total === 1 ? 'gig' : 'gigs' ?> found</p>
+<div class="marketplace-heading">
+  <div>
+    <p class="eyebrow">Find your next opportunity</p>
+    <h1>Browse projects</h1>
+    <p class="muted">Explore local work, compare the details and find a good fit.</p>
+  </div>
+  <div class="result-count"><span><?= (int) $total ?> open <?= $total === 1 ? 'gig' : 'gigs' ?> found</span></div>
 </div>
 
 <form class="card filters-card" method="get" action="<?= url('/gigs') ?>">
   <div class="filters">
     <div class="wide">
-      <label for="q">Search gigs</label>
-      <input id="q" name="q" value="<?= e($filters['q']) ?>" placeholder="e.g. logo, translation, delivery">
+      <label for="q">What are you looking for?</label>
+      <input id="q" name="q" value="<?= e($filters['q']) ?>" placeholder="Try a skill, project or keyword">
     </div>
     <div>
       <label for="category">Category</label>
@@ -39,13 +43,16 @@
       </select>
     </div>
   </div>
-  <button class="btn" type="submit">Search</button>
-  <a class="btn ghost" href="<?= url('/gigs') ?>">Clear</a>
+  <div class="filter-actions">
+    <button class="btn" type="submit"><?= icon('search') ?>Search projects</button>
+    <a class="btn ghost" href="<?= url('/gigs') ?>">Clear filters</a>
+  </div>
 </form>
 
 <?php if (!$gigs): ?>
   <div class="empty"><span class="ico"><?= icon('search') ?></span><strong>No gigs match your search</strong><span>Try a different keyword or remove a filter.</span></div>
 <?php else: ?>
+  <div class="results-label"><h2>Open projects</h2><span class="muted">Sorted <?= e($sorts[$filters['sort']] ?? 'by newest') ?></span></div>
   <div class="gig-results">
     <?php foreach ($gigs as $g) { include __DIR__ . '/_card.php'; } ?>
   </div>
