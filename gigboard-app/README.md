@@ -1,85 +1,80 @@
-# GigBoard KE: backend (PHP + MySQL)
+# GigBoard KE
 
-Plain PHP in an MVC layout (no framework).
+GigBoard KE is a plain-PHP freelance marketplace for local work in Kenya. **This `gigboard-app` directory is the real application**; legacy prototype files elsewhere in the repository are not part of the runnable app. It uses server-rendered MVC views, PDO and MySQL, with no framework or frontend build step.
 
-- **Step 1:** database connection, router, register, login, logout.
-- **Step 2 (this version):** post gigs, browse and search them, filter by category / budget / location, sort,
-  edit and cancel your own gigs, "My gigs" page, dashboard counts.
-- **Next:** step 3, applications and hiring.
+## Run locally with XAMPP
 
-## Run it on XAMPP (Windows)
+1. Copy the `gigboard-app` folder into `C:\xampp\htdocs\gigboard-app`.
+2. Start Apache and MySQL in the XAMPP Control Panel.
+3. In phpMyAdmin, import `database/schema.sql`. It creates the `gigboard` database and its tables.
+4. Review `config/config.php`, which uses the standard local XAMPP MySQL account (`root`, with an empty password). If you need a fresh local configuration, copy `config/config.example.php` to `config/config.php` and change the database values as needed. Do not commit credentials.
+5. Visit `http://localhost/gigboard-app/public/` and create an account.
 
-1. Copy this whole folder to `C:\xampp\htdocs\gigboard-app`.
-2. Start **Apache** and **MySQL** in the XAMPP Control Panel.
-3. Open http://localhost/phpmyadmin, click **Import**, choose `database/schema.sql`, click **Import**.
-   This creates the `gigboard` database and its tables.
-4. Open http://localhost/gigboard-app/public/ and register an account.
+The app also reads `GB_DB_DSN`, `GB_DB_USER` and `GB_DB_PASS` environment variables, which the tests use with a temporary SQLite database. The usual XAMPP PHP upload limit is above GigBoard's 10 MB per-file limit.
 
-If your MySQL root user has a password, edit `config/config.php`.
+## What works today
 
-## Folder map
+- Public landing page, registration, login and logout, with client and freelancer roles.
+- Gig posting, editing and cancellation for the owning client; browsing, text search, category/location/budget filters, sorting and pagination.
+- Freelancer applications with a proposed price and up to three private qualification files.
+- Client hiring: one application is accepted, other pending applications are declined, the gig moves to in progress and an agreed-amount payment record is created.
+- Private work delivery by the hired freelancer, private downloads for the client and uploader, and client approval or change requests.
+- Account and freelancer profile editing, plus signed-in freelancer profile pages with skills and portfolio links.
+- Payment tracking: the client records an external payment, then the freelancer confirms receipt or flags a dispute.
+- Responsive marketplace styling for desktop and mobile.
 
-| Folder / file | What it does |
-|---|---|
-| `public/index.php` | Front controller. Every request starts here and the routes are listed in it. |
-| `public/css/` | Stylesheet (the same one as the prototype). |
-| `app/Core/` | Plumbing: Router, Database (PDO), Session + CSRF, Auth, View, helpers. |
-| `app/Controllers/` | One method per page action (what happens on GET/POST). |
-| `app/Models/` | Database queries for one table each. |
-| `app/Views/` | HTML templates. |
-| `config/config.php` | Database and app settings. |
-| `database/schema.sql` | MySQL tables. |
-| `tests/smoke.sh` | 16 checks for register / login / logout. |
-| `tests/gigs_test.sh` | 41 checks for gigs: validation, search, filters, sorting, permissions, cancelling, paging. |
+**Payment records are tracking only. GigBoard does not collect, hold, verify or transfer funds.** Arrange payment directly with the other party. A client can mark an external payment as paid and optionally enter a reference; the freelancer can confirm receipt or dispute it. Disputes must be resolved directly between the parties. Email and phone remain private to the account owner; freelancer profiles expose work details and portfolio links to signed-in users.
 
-Both test scripts need only `php` and `curl` (they use a temporary SQLite database, so no MySQL is needed). Run them with `bash tests/smoke.sh`.
+### Existing database upgrade
 
-## Pages
+Fresh installs can import `database/schema.sql`. For an existing installation, run `database/migrations/20261222_expand_payment_statuses.sql` in phpMyAdmin before using the payment status actions. The migration maps legacy `paid` records to `awaiting_confirmation`.
 
-| URL | Who | What |
+## Routes
+
+| Route | Access | Purpose |
 |---|---|---|
-| `/gigs` | any logged-in user | browse and search open gigs |
-| `/gigs/{id}` | any logged-in user | gig details (cancelled gigs are visible only to their owner) |
-| `/gigs/create` | clients | post a gig |
-| `/gigs/{id}/edit` | the owner, while the gig is open | edit a gig |
-| `/my-gigs` | clients | all of your gigs with their status |
+| `/` | Public | Welcome page; signed-in users go to their dashboard |
+| `/register`, `/login` | Public | Create an account or sign in |
+| `/dashboard`, `/account` | Signed-in users | Role-aware overview and account details |
+| `/account/edit` | Signed-in users | Update name, phone and (for freelancers) work profile |
+| `/freelancers/{id}` | Signed-in users | View a freelancer's skills, introduction and portfolio |
+| `/payments` | Signed-in users | View their own records and permitted status actions |
+| `/gigs` | Signed-in users | Browse, search and filter open gigs |
+| `/gigs/create` | Clients | Post a gig |
+| `/gigs/{id}` | Signed-in users, subject to gig status/permissions | View details, apply, review applicants or manage delivery |
+| `/gigs/{id}/edit` | Owning client; open gigs only | Edit a gig |
+| `/my-gigs` | Clients | View posted gigs and their statuses |
+| `/my-applications` | Freelancers | View application statuses |
 
-## Security built in
-Prepared statements (SQL injection), output escaping with `e()` (XSS), CSRF token on every form,
-bcrypt password hashes, session id regenerated on login and logout, role guard `Auth::requireRole()`, owner checks on edit and cancel, and the sort option is looked up in a fixed list so it can never carry SQL.
+## Project map
 
+| Path | Purpose |
+|---|---|
+| `public/index.php` | Front controller and route table |
+| `public/css/app.css` | Responsive visual system |
+| `app/Core/` | Router, database, session, CSRF, authentication, file storage and view helpers |
+| `app/Controllers/` | Request handling and permission checks |
+| `app/Models/` | Database queries |
+| `app/Views/` | Server-rendered page templates and shared layouts |
+| `config/config.php` | App and database defaults, with environment-variable overrides |
+| `config/config.example.php` | Safe local configuration template |
+| `database/schema.sql` | MySQL schema and initial gig categories |
+| `database/migrations/` | SQL upgrades for existing databases |
+| `storage/deliveries/` | Private uploaded work and qualification files |
 
-## What the app looks like (Step 2b: Tasko-style restyle)
+Uploads are stored outside `public/` under random filenames. Download controllers enforce access, send files as attachments and set `nosniff`; the storage directory also contains an Apache access-denial rule.
 
-- **Website**: `/` is a public welcome page (hero, how it works, categories, sign-up button). Logged-in users skip it and land on their dashboard.
-- **App**: a light theme with a navy brand. On a phone you get a bottom tab bar (Home, Gigs, My gigs, Account); on a laptop the same tabs sit at the top.
-- **Account** tab (`/account`): your details and the Log out button.
-- It is one responsive web app: open it on a phone or a laptop. Tests: `bash tests/smoke.sh` and `bash tests/gigs_test.sh`.
+## Tests
 
-## Step 3: applying, hiring and private work delivery
+Run from this directory; these scripts need PHP with PDO SQLite and `curl`, and do not require MySQL:
 
-1. A **freelancer** opens an open gig and sends an application (proposal + price). One application per gig.
-2. The **client** sees all applicants on the gig page and presses **Hire**. That accepts one application, declines the rest, moves the gig to *In progress* and records the agreed price as a pending payment.
-3. Only the **hired freelancer** can upload the finished work (PDF, Office files, TXT, CSV, PNG, JPG or ZIP, up to 10 MB).
-4. Only the **gig's client** (and the freelancer who uploaded) can download it. Anyone else gets a "not found" page.
-5. The client **approves** the work (gig becomes *Completed*) or **requests changes** with feedback; the freelancer then uploads a new version.
+```sh
+bash tests/smoke.sh
+bash tests/gigs_test.sh
+bash tests/delivery_test.sh
+bash tests/qualifications_test.sh
+bash tests/profile_test.sh
+bash tests/payments_test.sh
+```
 
-How the files are kept private:
-- Saved in `storage/deliveries/`, outside `public/`, under a random name with no extension. There is no URL to the file.
-- `storage/.htaccess` also blocks direct web access if someone points Apache at the project folder.
-- `SubmissionController::download()` checks who is asking, then sends the file as a forced download with `nosniff`.
-- File type is checked twice: by extension (whitelist) and by the file's real content.
-
-On XAMPP, the default PHP upload limit (`upload_max_filesize`, 40M) is higher than the app's 10 MB limit, so no change is needed.
-
-Tests: `bash tests/delivery_test.sh` (51 checks) alongside `smoke.sh` and `gigs_test.sh`.
-
-## Step 5: requirements and qualification files
-
-- When posting (or editing) a gig, the **client** can write **requirements** for applicants, for example "Diploma in graphic design and a portfolio". They show on the gig page.
-- When applying, the **freelancer** can attach up to **3 qualification files**, each with a title (certificate, CV, portfolio sample). Same allowed types and 10 MB limit as delivered work.
-- The client sees each applicant's files next to their proposal and price, and uses them to decide whom to hire.
-- The files are private, stored like delivered work. Only the freelancer who uploaded them and the client of that gig can download them (`QualificationController`). Everyone else gets "not found".
-- If any file fails the checks, nothing is saved: no application and no leftover files.
-
-Database change: `gigs.requirements` and the new `application_files` table (both in `database/schema.sql`). Tests: `bash tests/qualifications_test.sh` (28 checks).
+The tests cover authentication, gig validation/search/permissions, application and hiring flows, private delivery, qualification uploads, profile editing and payment status transitions.

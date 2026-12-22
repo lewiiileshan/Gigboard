@@ -13,19 +13,22 @@
     <div><dt>Status</dt><dd><?= e(ucfirst(str_replace('_', ' ', $gig['status']))) ?></dd></div>
   </dl>
 
-  <h3>Description</h3>
-  <p class="desc"><?= e($gig['description']) ?></p>
+  <div class="gig-description">
+    <h3>Description</h3>
+    <p class="desc"><?= e($gig['description']) ?></p>
 
-  <?php if (!empty($gig['requirements'])): ?>
-    <h3 style="margin-top:18px">Requirements</h3>
-    <p class="desc"><?= e($gig['requirements']) ?></p>
-  <?php endif; ?>
+    <?php if (!empty($gig['requirements'])): ?>
+      <h3>Requirements</h3>
+      <p class="desc"><?= e($gig['requirements']) ?></p>
+    <?php endif; ?>
+  </div>
 
   <?php if ($isOwner && $gig['status'] === 'open'): ?>
-    <div class="row" style="justify-content:flex-start;gap:10px;margin-top:16px">
+    <div class="gig-actions">
       <a class="btn" href="<?= url('/gigs/' . (int) $gig['id'] . '/edit') ?>">Edit gig</a>
       <form method="post" action="<?= url('/gigs/' . (int) $gig['id'] . '/cancel') ?>"
-            onsubmit="return confirm('Cancel this gig? This cannot be undone.')">
+            data-confirm="<?= e('Cancel “' . $gig['title'] . '”? This cannot be undone.') ?>"
+            onsubmit="return confirm(this.dataset.confirm)">
         <?= csrf_field() ?>
         <button class="btn danger" type="submit">Cancel gig</button>
       </form>
@@ -40,5 +43,9 @@
 <?php endif; ?>
 
 <?php if ($hired && ($isOwner || $isHired)): ?>
+  <section class="payment-notice" aria-labelledby="payment-title">
+    <h3 id="payment-title">Payment tracking</h3>
+    <p class="small">Agreed amount: <strong><?= e(kes($hired['proposed_price'])) ?></strong>. GigBoard records the agreed amount when a freelancer is hired, but it does not collect, hold or transfer money. Arrange payment directly with the other party.</p>
+  </section>
   <?php require __DIR__ . '/_delivery.php'; ?>
 <?php endif; ?>

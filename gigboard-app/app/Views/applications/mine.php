@@ -1,7 +1,7 @@
 <div class="page-head"><h2 style="margin:0">My applications</h2></div>
 
 <?php if (!$applications): ?>
-  <div class="empty"><span class="ico">📨</span>You have not applied for any gigs yet.<br>
+  <div class="empty"><span class="ico"><?= icon('inbox') ?></span><strong>You have not applied for any gigs yet</strong><span>Find a project that fits your skills and send a proposal.</span>
     <a class="btn sm" style="margin-top:12px" href="<?= url('/gigs') ?>">Browse gigs</a></div>
 <?php else: ?>
   <div class="stack">

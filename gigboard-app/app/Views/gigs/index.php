@@ -3,10 +3,10 @@
   <p class="muted"><?= (int) $total ?> open <?= $total === 1 ? 'gig' : 'gigs' ?> found</p>
 </div>
 
-<form class="card" method="get" action="<?= url('/gigs') ?>">
+<form class="card filters-card" method="get" action="<?= url('/gigs') ?>">
   <div class="filters">
     <div class="wide">
-      <label for="q">Search</label>
+      <label for="q">Search gigs</label>
       <input id="q" name="q" value="<?= e($filters['q']) ?>" placeholder="e.g. logo, translation, delivery">
     </div>
     <div>
@@ -44,9 +44,9 @@
 </form>
 
 <?php if (!$gigs): ?>
-  <div class="empty"><span class="ico">🔍</span>No gigs match your search. Try fewer filters.</div>
+  <div class="empty"><span class="ico"><?= icon('search') ?></span><strong>No gigs match your search</strong><span>Try a different keyword or remove a filter.</span></div>
 <?php else: ?>
-  <div class="stack">
+  <div class="gig-results">
     <?php foreach ($gigs as $g) { include __DIR__ . '/_card.php'; } ?>
   </div>
 

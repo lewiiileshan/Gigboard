@@ -3,11 +3,13 @@
 <form class="card" method="post" action="<?= url('/register') ?>" novalidate>
   <?= csrf_field() ?>
 
-  <label style="margin-top:0">I want to</label>
-  <div class="role-pick">
-    <label><input type="radio" name="role" value="freelancer" <?= old('role', 'freelancer') === 'freelancer' ? 'checked' : '' ?>>💼 Find work<br><span class="muted small">Freelancer</span></label>
-    <label><input type="radio" name="role" value="client" <?= old('role') === 'client' ? 'checked' : '' ?>>🧑‍💼 Hire talent<br><span class="muted small">Client</span></label>
-  </div>
+  <fieldset class="role-choice">
+    <legend>I want to</legend>
+    <div class="role-pick">
+      <label><input type="radio" name="role" value="freelancer" <?= old('role', $defaultRole ?? 'freelancer') === 'freelancer' ? 'checked' : '' ?>><?= icon('search') ?><span>Find work</span><span class="muted small">Freelancer</span></label>
+      <label><input type="radio" name="role" value="client" <?= old('role', $defaultRole ?? 'freelancer') === 'client' ? 'checked' : '' ?>><?= icon('briefcase') ?><span>Hire talent</span><span class="muted small">Client</span></label>
+    </div>
+  </fieldset>
 
   <label for="name">Full name</label>
   <input id="name" name="name" autocomplete="name" value="<?= e(old('name')) ?>" placeholder="e.g. Mary Wekesa">
@@ -39,7 +41,7 @@
     <span class="small">I accept the terms of service.</span>
   </label>
 
-  <div class="error"><?= $flash && $flash['type'] === 'error' ? e($flash['message']) : '' ?></div>
+  <div class="error" role="alert"><?= $flash && $flash['type'] === 'error' ? e($flash['message']) : '' ?></div>
   <button class="btn block" type="submit">Create account</button>
 </form>
 

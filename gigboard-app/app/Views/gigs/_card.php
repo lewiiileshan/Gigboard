@@ -6,7 +6,7 @@
   <h3><?= e($g['title']) ?></h3>
   <p class="muted clamp"><?= e($g['description']) ?></p>
   <div class="row meta">
-    <span>📍 <?= e($g['location']) ?></span>
+    <span><?= icon('pin') ?> <?= e($g['location']) ?></span>
     <span><?= e($g['client_name']) ?> · <?= e(time_ago($g['created_at'])) ?></span>
   </div>
 </a>

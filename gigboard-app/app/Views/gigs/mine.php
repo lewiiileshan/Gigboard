@@ -4,7 +4,7 @@
 </div>
 
 <?php if (!$gigs): ?>
-  <div class="empty"><span class="ico">📝</span>You have not posted any gigs yet.</div>
+  <div class="empty"><span class="ico"><?= icon('briefcase') ?></span><strong>You have not posted any gigs yet</strong><span>Post your first gig to start receiving applications.</span><a class="btn sm" href="<?= url('/gigs/create') ?>">Post a gig</a></div>
 <?php else: ?>
   <div class="stack">
     <?php foreach ($gigs as $g): ?>
