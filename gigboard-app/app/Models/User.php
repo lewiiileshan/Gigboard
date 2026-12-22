@@ -24,4 +24,9 @@ class User
         );
         return Database::lastId();
     }
+
+    public static function updateProfile(int $id, string $name, ?string $phone): void
+    {
+        Database::run('UPDATE users SET name = ?, phone = ? WHERE id = ?', [$name, $phone, $id]);
+    }
 }

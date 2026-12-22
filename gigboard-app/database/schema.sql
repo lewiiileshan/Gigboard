@@ -72,7 +72,7 @@ CREATE TABLE payments (                          -- tracking only, no processing
   id INT AUTO_INCREMENT PRIMARY KEY,
   gig_id INT NOT NULL UNIQUE,
   amount DECIMAL(10,2) NOT NULL,
-  status ENUM('pending','paid') DEFAULT 'pending',
+  status ENUM('pending','awaiting_confirmation','confirmed','disputed') NOT NULL DEFAULT 'pending',
   reference VARCHAR(50),                         -- optional M-Pesa code typed by user
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (gig_id) REFERENCES gigs(id) ON DELETE CASCADE

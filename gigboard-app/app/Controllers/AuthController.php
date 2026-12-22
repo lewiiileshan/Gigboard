@@ -10,7 +10,10 @@ class AuthController
     public function showRegister(): void
     {
         if (Auth::check()) Url::redirect('/dashboard');
-        View::render('auth/register', ['title' => 'Create account'], 'layouts/auth');
+        $role = is_string($_GET['role'] ?? null) && in_array($_GET['role'], ['client', 'freelancer'], true)
+            ? $_GET['role']
+            : 'freelancer';
+        View::render('auth/register', ['title' => 'Create account', 'defaultRole' => $role], 'layouts/auth');
     }
 
     public function register(): void

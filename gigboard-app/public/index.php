@@ -13,7 +13,7 @@ spl_autoload_register(function (string $class): void {
 });
 require dirname(__DIR__) . '/app/Core/helpers.php';
 
-use App\Controllers\{AccountController, ApplicationController, AuthController, DashboardController, GigController, HomeController, QualificationController, SubmissionController};
+use App\Controllers\{AccountController, ApplicationController, AuthController, DashboardController, FreelancerController, GigController, HomeController, PaymentController, QualificationController, SubmissionController};
 use App\Core\{Router, Session};
 
 date_default_timezone_set('Africa/Nairobi');
@@ -28,6 +28,13 @@ $router->post('/login',    [AuthController::class,      'login']);
 $router->post('/logout',   [AuthController::class,      'logout']);
 $router->get('/dashboard', [DashboardController::class, 'index']);
 $router->get('/account',   [AccountController::class,   'index']);
+$router->get('/account/edit',  [AccountController::class, 'edit']);
+$router->post('/account/edit', [AccountController::class, 'update']);
+$router->get('/freelancers/{id}', [FreelancerController::class, 'show']);
+$router->get('/payments', [PaymentController::class, 'index']);
+$router->post('/payments/{id}/report', [PaymentController::class, 'reportPaid']);
+$router->post('/payments/{id}/confirm', [PaymentController::class, 'confirmReceived']);
+$router->post('/payments/{id}/dispute', [PaymentController::class, 'dispute']);
 
 // Gigs (step 2)
 $router->get('/gigs',                [GigController::class, 'index']);

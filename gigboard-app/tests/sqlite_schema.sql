@@ -1,5 +1,6 @@
 CREATE TABLE users (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL, email TEXT NOT NULL UNIQUE,
   phone TEXT, password_hash TEXT NOT NULL, role TEXT NOT NULL, created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE freelancer_profiles (user_id INTEGER PRIMARY KEY, bio TEXT, skills TEXT, hourly_rate REAL, portfolio_url TEXT);
 CREATE TABLE categories (id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL UNIQUE);
 CREATE TABLE gigs (id INTEGER PRIMARY KEY AUTOINCREMENT, client_id INTEGER NOT NULL, category_id INTEGER NOT NULL,
   title TEXT NOT NULL, description TEXT NOT NULL, requirements TEXT, budget REAL NOT NULL, location TEXT DEFAULT 'Remote', deadline TEXT,

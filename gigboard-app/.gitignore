@@ -1,4 +1,22 @@
-.DS_Store
+# Local configuration and database files
+/config/config.local.php
+.env
+.env.*
+!.env.example
 *.sqlite
-storage/deliveries/*
-!storage/deliveries/.gitkeep
+*.sqlite3
+*.db
+
+# Private uploaded files (keep the directory marker)
+/storage/deliveries/*
+!/storage/deliveries/.gitkeep
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~

@@ -8,7 +8,7 @@
     </div>
     <span class="price"><?= e(kes($hired['proposed_price'])) ?></span>
   </div>
-  <p class="muted small" style="margin:10px 0 0">🔒 Delivered files are private. Only <?= $isOwner ? 'you and ' . e($hired['freelancer_name']) : 'the client and you' ?> can download them.</p>
+  <p class="muted small" style="margin:10px 0 0"><?= icon('shield') ?> Delivered files are private. Only <?= $isOwner ? 'you and ' . e($hired['freelancer_name']) : 'the client and you' ?> can download them.</p>
 </div>
 
 <?php if ($isHired && $gig['status'] === 'in_progress'): ?>
@@ -28,7 +28,7 @@
 <?php endif; ?>
 
 <?php if (!$submissions): ?>
-  <div class="empty" style="padding:24px 12px"><span class="ico">📂</span>No work uploaded yet.</div>
+  <div class="empty" style="padding:24px 12px"><span class="ico"><?= icon('file') ?></span><strong>No work uploaded yet</strong></div>
 <?php else: ?>
   <div class="stack">
     <?php foreach ($submissions as $s): ?>
@@ -47,7 +47,8 @@
 
         <?php if ($isOwner && $s['status'] === 'submitted' && $gig['status'] === 'in_progress'): ?>
           <form method="post" action="<?= url('/submissions/' . (int) $s['id'] . '/approve') ?>" style="margin-top:10px"
-                onsubmit="return confirm('Approve this work? The gig will be marked completed.')">
+                data-confirm="<?= e('Approve “' . $s['original_name'] . '”? The gig will be marked completed.') ?>"
+                onsubmit="return confirm(this.dataset.confirm)">
             <?= csrf_field() ?>
             <button class="btn block" type="submit">Approve work</button>
           </form>

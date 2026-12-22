@@ -40,6 +40,7 @@ post $F /gigs/1/apply -d 'proposal=I will design three logo options for you&pric
 check "applying twice is refused"                      "$(has 'already applied' "$(page $F /gigs/1)")" "yes"
 check "second freelancer can apply"                    "$(post $F2 /gigs/1/apply -d 'proposal=I have five years of logo design experience&price=2800')" "302"
 check "client sees both applicants"                    "$(has 'Applicants (2)' "$(page $C /gigs/1)")" "yes"
+check "client can open an applicant freelancer profile" "$(has '/freelancers/3' "$(page $C /gigs/1)")" "yes"
 check "other client does not see applicants"           "$(has 'Applicants (' "$(page $C2 /gigs/1)")" "no"
 
 # ---- hiring
